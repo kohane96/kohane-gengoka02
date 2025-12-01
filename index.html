@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>こはね｜言語化のセオリー</title>
+    
+    <!-- SNSシェア設定（OGP） -->
+    <meta property="og:title" content="こはね｜言語化のセオリー">
+    <meta property="og:description" content="感情を動かす“言語の粒度”を調整できる。こはねの言語化スキル・強みをまとめたポートフォリオです。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content=""> 
+    <meta property="og:image" content="">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- フォント: 上品な明朝体と、細身で美しいゴシック体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- アイコン: Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        /* --- Base Variables (Theory Style) --- */
+        :root {
+            /* シックで大人の配色 */
+            --color-bg: #EAE8E1;       /* 少し濃いめのサンドベージュ（紙の地色） */
+            --color-navy: #152840;     /* 深いビターネイビー */
+            --color-navy-light: #2A4B6D;
+            --color-white: #FDFBF9;
+            --color-text: #222222;
+            --color-text-sub: #5A5A5A;
+            --color-accent: #9E8B78;   /* 落ち着いたモカブラウン */
+            
+            --font-serif: 'Shippori Mincho', serif;
+            --font-sans: 'Zen Kaku Gothic New', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 2.0;
+            -webkit-font-smoothing: antialiased;
+            /* 紙の質感を表現するノイズフィルター */
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.12'/%3E%3C/svg%3E");
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.4); 
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            box-shadow: 0 0 50px rgba(0,0,0,0.05);
+            backdrop-filter: blur(2px);
+        }
+
+        /* --- Typography --- */
+        h1, h2, h3, .serif {
+            font-family: var(--font-serif);
+            color: var(--color-navy);
+            letter-spacing: 0.08em;
+        }
+
+        .en-title {
+            font-family: var(--font-serif);
+            font-size: 0.85rem;
+            color: var(--color-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        strong {
+            color: var(--color-navy);
+            font-weight: 700;
+            background: linear-gradient(transparent 80%, rgba(158, 139, 120, 0.3) 80%);
+        }
+
+        /* --- Header (FV) --- */
+        .hero {
+            padding: 120px 24px 100px;
+            text-align: center;
+            position: relative;
+            background-color: var(--color-navy);
+            color: var(--color-white);
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E");
+            margin-bottom: 0;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 20px; left: 20px; right: 20px; bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 26px; left: 26px; right: 26px; bottom: 26px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hero-sub {
+            font-family: var(--font-serif);
+            font-size: 0.8rem;
+            letter-spacing: 0.4em;
+            opacity: 0.7;
+            margin-bottom: 40px;
+            display: block;
+        }
+
+        /* タイトルの文字組み調整 */
+        .hero-title {
+            font-family: var(--font-serif);
+            font-weight: 500;
+            color: var(--color-white);
+            margin-bottom: 50px;
+            line-height: 1; /* 行間を個別に制御するためリセット */
+        }
+
+        .title-line {
+            display: block;
+            margin-bottom: 1.5rem; /* 行間の調整 */
+        }
+
+        .title-main {
+            font-size: 2.2rem;
+            letter-spacing: 0.1em;
+        }
+        
+        .title-sub {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            letter-spacing: 0.1em;
+        }
+
+        /* 助詞「を」の調整 */
+        .particle {
+            font-size: 0.7em; /* 周りより小さく */
+            vertical-align: 0.1em;
+            margin: 0 0.1em;
+            display: inline-block;
+        }
+
+        /* 独立した行の「を」 */
+        .particle-row {
+            font-size: 1.2rem;
+            font-family: var(--font-serif); /* 明朝体を明示 */
+            margin: 2rem 0; /* 上下の余白をたっぷりと */
+            display: block;
+            opacity: 0.8;
+        }
+
+        .hero-name {
+            display: inline-block;
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            letter-spacing: 0.3em;
+            margin-top: 30px;
+            position: relative;
+        }
+        .hero-name::before, .hero-name::after {
+            content: '';
+            display: inline-block;
+            width: 30px;
+            height: 1px;
+            background-color: rgba(255,255,255,0.5);
+            vertical-align: middle;
+            margin: 0 15px;
+        }
+
+        /* --- Intro --- */
+        .intro {
+            padding: 80px 30px;
+            text-align: center;
+            background-color: var(--color-white);
+            position: relative;
+        }
+        .intro::before {
+            content: '';
+            position: absolute;
+            top: -10px; left: 50%; transform: translateX(-50%);
+            width: 0; height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 10px solid var(--color-white);
+        }
+
+        .intro p.catch-copy {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            color: var(--color-navy);
+            line-height: 2.2;
+            letter-spacing: 0.1em;
+        }
+
+        .intro-box {
+            border-top: 1px solid var(--color-accent);
+            border-bottom: 1px solid var(--color-accent);
+            padding: 40px 10px;
+            margin-top: 20px;
+        }
+        
+        .intro-box p {
+            font-size: 1rem;
+            color: var(--color-text);
+            margin-bottom: 0;
+            text-align: justify;
+        }
+
+        /* --- Strengths Section --- */
+        .strengths {
+            padding: 80px 24px 100px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+            position: relative;
+        }
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 500;
+        }
+        .section-header::after {
+            content: '♦';
+            display: block;
+            color: var(--color-accent);
+            margin-top: 15px;
+            font-size: 0.8rem;
+        }
+
+        .skill-item {
+            margin-bottom: 80px;
+            position: relative;
+        }
+        .skill-item:last-child { margin-bottom: 0; }
+        
+        .skill-content-box {
+            background: var(--color-white);
+            padding: 50px 35px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.03);
+            position: relative;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+        .skill-content-box::before {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid rgba(0,0,0,0.05);
+            pointer-events: none;
+        }
+
+        .skill-header {
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .skill-number {
+            font-family: var(--font-serif);
+            font-size: 4rem;
+            color: rgba(158, 139, 120, 0.15);
+            line-height: 1;
+            position: absolute;
+            top: -20px; left: 50%; transform: translateX(-50%);
+            z-index: 0;
+        }
+
+        .skill-title {
+            font-size: 1.3rem;
+            margin: 0;
+            line-height: 1.6;
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+        .skill-title-en {
+            font-size: 0.7rem;
+            color: var(--color-accent);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 10px;
+            font-family: var(--font-sans);
+        }
+
+        .skill-desc {
+            font-size: 0.95rem;
+            color: var(--color-text-sub);
+            text-align: justify;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- Summary Section --- */
+        .summary {
+            background-color: var(--color-navy);
+            color: var(--color-white);
+            padding: 100px 30px;
+            text-align: center;
+            position: relative;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E");
+        }
+
+        .summary-title {
+            font-size: 1.8rem;
+            margin-bottom: 50px;
+            color: var(--color-white);
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .keywords {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 50px;
+            font-family: var(--font-serif);
+        }
+        .keywords span {
+            border-bottom: 1px solid rgba(255,255,255,0.4);
+            padding: 5px 10px;
+            font-size: 0.95rem;
+            letter-spacing: 0.15em;
+        }
+
+        .final-message {
+            font-size: 1.1rem;
+            line-height: 2.4;
+            color: rgba(255,255,255,0.9);
+            font-family: var(--font-serif);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 40px;
+            background-color: rgba(255,255,255,0.05);
+        }
+
+        /* --- CTA Button --- */
+        .cta-section {
+            padding: 80px 30px 120px;
+            text-align: center;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 340px;
+            background-color: var(--color-navy);
+            color: var(--color-white);
+            text-decoration: none;
+            padding: 24px 0;
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            letter-spacing: 0.2em;
+            transition: all 0.4s ease;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 0%; height: 100%;
+            background-color: var(--color-accent);
+            z-index: -1;
+            transition: all 0.4s ease;
+        }
+        
+        .cta-button:hover::before {
+            width: 100%;
+        }
+
+        .cta-micro {
+            font-size: 0.8rem;
+            margin-top: 30px;
+            color: var(--color-text-sub);
+            letter-spacing: 0.1em;
+            font-family: var(--font-serif);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #DFDBD0;
+            color: var(--color-navy);
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 0.75rem;
+            font-family: var(--font-serif);
+            letter-spacing: 0.2em;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <header class="hero">
+            <span class="hero-sub">THEORY OF VERBALIZATION</span>
+            
+            <!-- 文字組みを最適化 -->
+            <h1 class="hero-title">
+                <span class="title-line title-main">感情<span class="particle">を</span>動かす</span>
+                <span class="title-line title-sub">“言語の粒度”</span>
+                <span class="particle-row">を</span>
+                <span class="title-line title-main">調整する技術</span>
+            </h1>
+
+            <div class="hero-name">
+                KOHANE
+            </div>
+        </header>
+
+        <!-- Intro Section -->
+        <section class="intro">
+            <p class="catch-copy">
+                「1秒で伝わる言葉」<br>
+                「深く刺さる文章」<br>
+                「続きを読みたくなる余白」
+            </p>
+            <div class="intro-box">
+                <!-- コンセプト修正：より具体的で強力なベネフィットへ -->
+                <p>
+                    ただ言葉を並べるのではなく、<br>
+                    目的に合わせて言葉の解像度と強度を自在に調整します。<br><br>
+                    「誰の・どんな悩みを・どう解決するか」。<br>
+                    分析・心理・構造を掛け合わせた、<br>
+                    <strong>再現性のある言語化</strong>を提供します。
+                </p>
+            </div>
+        </section>
+
+        <!-- Strengths Section -->
+        <section class="strengths">
+            <div class="section-header">
+                <span class="en-title">8 SKILLS</span>
+                <h2>言語化の流儀</h2>
+            </div>
+            
+            <!-- 1 -->
+            <div class="skill-item">
+                <div class="skill-content-box">
+                    <span class="skill-number">01</span>
+                    <div class="skill-header">
+                        <span class="skill-title-en">Granularity</span>
+                        <h3 class="skill-title">感情を動かす<br>“言語の粒度”調整</h3>
+                    </div>
+                    <p class="skill-desc">
+                        サムネイル制作やLP設計の中で、目的に合わせて言葉の解像度と強度を自在に調整。「クリックさせる言葉選び」を体系化しています。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 2 -->
+            <div class="skill-item">
+                <div class="skill-content-box">
+                    <span class="skill-number">02</span>
+                    <div class="skill-header">
+                        <span class="skill-title-en">Structure</span>
+                        <h3 class="skill-title">説明力＝<br>構造化できる力</h3>
+                    </div>
+                    <p class="skill-desc">
+                        「誰の・どんな悩みを・どう解決するか」。目的・前提・問題点・順序・誘導を常にセットで整理できるのが強みです。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="skill-item">
+                <div class="skill-content-box">
+                    <span class="skill-number">03</span>
+                    <div class="skill-header">
+                        <span class="skill-title-en">Logic</span>
+                        <h3 class="skill-title">“なぜ刺さるか”<br>再現性のある言語化</h3>
+                    </div>
+                    <p class="skill-desc">
+                        感覚ではなく根拠ベース。ABテスト比較・視線誘導・心理トリガーなど、言葉の効果を理論的に説明します。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="skill-item">
+                <div class="skill-content-box">
+                    <span class="skill-number">04</span>
+                    <div class="skill-header">
+                        <span class="skill-title-en">UX Perspective</span>
+                        <h3 class="skill-title">ユーザー行動を踏まえた<br>UX視点</h3>
+                    </div>
+                    <p class="skill-desc">
+                        文字サイズ、読みやすさ、離脱要因。「左揃えのほうが読みやすい」など、実務と心理に基づいた言語設計を行います。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 5 -->
+            <div class="skill-item">
+                <div class="skill-content-box">
+                    <span class="skill-number">05</span>
+                    <div class="skill-header">
+                        <span class="skill-title-en">Discovery</span>
+                        <h3 class="skill-title">課題発見力が高い<br>深掘り質問の設計</h3>
+                    </div>
+                    <p class="skill-desc">
+                        「仮説 → 質問」変換を積み重ね、相手の本質的な課題を引き出す“聞く力と言語化力”を持っています。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 6 -->
+            <div class="skill-item">
+                <div class="skill-content-box">
+                    <span class="skill-number">06</span>
+                    <div class="skill-header">
+                        <span class="skill-title-en">Update</span>
+                        <h3 class="skill-title">思考をアップデート<br>し続ける習慣</h3>
+                    </div>
+                    <p class="skill-desc">
+                        トリガー図鑑、サムネコピー分析など。「言語化を資産に変える」動きを継続しており、研究者レベルの継続性があります。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 7 -->
+            <div class="skill-item">
+                <div class="skill-content-box">
+                    <span class="skill-number">07</span>
+                    <div class="skill-header">
+                        <span class="skill-title-en">Abstraction</span>
+                        <h3 class="skill-title">抽象 → 具体 の<br>変換が得意</h3>
+                    </div>
+                    <p class="skill-desc">
+                        抽象的な欲求や心理を、文章・図解・LP構成など具体的なアウトプットに落とし込む力が高いです。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 8 -->
+            <div class="skill-item">
+                <div class="skill-content-box">
+                    <span class="skill-number">08</span>
+                    <div class="skill-header">
+                        <span class="skill-title-en">Empathy</span>
+                        <h3 class="skill-title">深み・共感・<br>納得感のある文章</h3>
+                    </div>
+                    <p class="skill-desc">
+                        浅い言葉を嫌い、“本質が伝わる言語”にこだわり続けてきました。「続きを読みたい」と思わせる文章を作ります。
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Summary Section -->
+        <section class="summary">
+            <span class="en-title" style="color:rgba(255,255,255,0.5);">CONCLUSION</span>
+            <h2 class="summary-title">言語化はスキルではなく<br>“武器”である</h2>
+            
+            <div class="keywords">
+                <span>分析</span>
+                <span>心理</span>
+                <span>構造</span>
+                <span>UX</span>
+                <span>提案</span>
+                <span>コピー</span>
+            </div>
+
+            <div class="final-message">
+                <p>これら全てを「言語化」という軸で束ねる。<br>
+                普通のデザイナーが持っていない<br>
+                “言葉×構造×心理”の三位一体スキル。</p>
+                <p style="margin-top:20px; color:#EFECE4;">提案力に、自信があります。</p>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <a href="#" class="cta-button">お問い合わせ・ご相談</a>
+            <p class="cta-micro">言葉と構造で、ビジネスを加速させます</p>
+        </div>
+
+        <footer>
+            &copy; KOHANE. All Rights Reserved.
+        </footer>
+    </div>
+
+</body>
+</html>
